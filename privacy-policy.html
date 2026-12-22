@@ -1,49 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Narvil Games</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Narvil Games</title>
+
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html">
-                    <img src="https://via.placeholder.com/150x50/6366f1/ffffff?text=Narvil+Games" alt="Narvil Games">
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="index.html#home" class="nav-link">Ana Sayfa</a>
-                </li>
-                <li class="nav-item">
-                    <a href="index.html#games" class="nav-link">Oyunlarımız</a>
-                </li>
-                <li class="nav-item">
-                    <a href="index.html#about" class="nav-link">Hakkımızda</a>
-                </li>
-                <li class="nav-item">
-                    <a href="index.html#careers" class="nav-link">Kariyer</a>
-                </li>
-                <li class="nav-item">
-                    <a href="index.html#contact" class="nav-link">İletişim</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html#home"><img src="images/logo.jpg" alt="Narvil Games"></a>
+    <nav id="menu" aria-label="Ana menü">
+      <a href="index.html#home">Ana Sayfa</a>
+      <a href="index.html#games">Oyunlarımız</a>
+      <a href="index.html#about">Hakkımızda</a>
 
-    <!-- Privacy Policy Content -->
-    <section class="privacy-policy">
+    </nav>
+    <a class="btn contact" href="index.html#contact">İletişim <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>
+<main lang="en"><section class="privacy-policy">
         <div class="container">
             <div class="policy-header">
                 <h1>Privacy Policy</h1>
@@ -147,47 +127,15 @@
                 <p>We will post any adjustments to this Privacy Policy on this page, and the revised version will be effective when it is posted. If we materially change the ways in which we use or share Personal Information previously collected from you through our products, we will notify you through our product, by email, or other communication.</p>
             </div>
         </div>
-    </section>
+    </section></main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>İletişim</h2>
+    <a href="mailto:info@narvilgames.com">info@narvilgames.com</a>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <img src="https://via.placeholder.com/120x40/6366f1/ffffff?text=Narvil+Games" alt="Narvil Games">
-                    <p>Mobil oyun dünyasında yenilikçi deneyimler sunuyoruz.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3>Hızlı Linkler</h3>
-                    <ul>
-                        <li><a href="index.html#home">Ana Sayfa</a></li>
-                        <li><a href="index.html#games">Oyunlarımız</a></li>
-                        <li><a href="index.html#about">Hakkımızda</a></li>
-                        <li><a href="index.html#careers">Kariyer</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Destek</h3>
-                    <ul>
-                        <li><a href="#">Yardım Merkezi</a></li>
-                        <li><a href="privacy-policy.html">Gizlilik Politikası</a></li>
-                        <li><a href="#">Kullanım Şartları</a></li>
-                        <li><a href="#">SSS</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Narvil Games. Tüm hakları saklıdır.</p>
-            </div>
-        </div>
-    </footer>
 
-    <script src="script.js"></script>
+    <div class="bottom">© Narvil Games <a href="privacy-policy.html">Gizlilik Politikası</a><a href="index.html#home">Yukarı ↑</a></div>
+  </div>
+</footer>
 </body>
 </html>

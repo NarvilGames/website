@@ -1,250 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Narvil Games - Mobil Oyun Şirketi</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="images/logo.jpg" alt="Narvil Games">
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Ana Sayfa</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#games" class="nav-link">Oyunlarımız</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">Hakkımızda</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#careers" class="nav-link">Kariyer</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">İletişim</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Narvil Games | Mobil Oyun Stüdyosu</title>
+    <meta
+      name="description"
+      content="Narvil Games’in mobil oyunlarını keşfet. Cat’s Dream, Who’s Who ve Skat’tan oyun içi görüntülere göz at ve Google Play veya App Store’dan indir."
+    />
+    <link rel="icon" href="images/logo.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img src="images/logo.jpg" alt="Narvil Games" /></a>
+        <nav id="menu" aria-label="Ana menü">
+          <a href="#home">Ana Sayfa</a>
+          <a href="#games">Oyunlarımız</a>
+          <a href="#about">Hakkımızda</a>
+        </nav>
+        <a class="btn contact" href="#contact"
+          >İletişim <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+        <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü">
+          <svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="home">
+        <div class="wrap">
+          <div>
+            <div class="eyebrow">Mobil oyun stüdyosu</div>
+            <h1>Narvil <span>Games</span></h1>
+          </div>
+          <div class="stores">
+            <a href="https://play.google.com/store/apps/dev?id=6288895948235601781"
+              ><img src="images/play.svg" alt="" />Google Play</a
+            ><a href="https://apps.apple.com/tr/developer/narvil-games/id1896584961"
+              ><img src="images/apple.svg" alt="" />App Store</a
+            >
+          </div>
         </div>
-    </nav>
+      </section>
+      <section id="games" class="wrap">
+        <h2>Oyunlarımız</h2>
+        <div class="cards">
+          <article data-game="findthecat">
+            <img class="cover" src="images/findthecat.webp" alt="" />
+            <h3>Cat’s Dream</h3>
+            <p>Rüya gibi odalarda saklanan kedileri bul, çıkartma albümünü tamamla.</p>
+            <div class="stores">
+              <a href="https://play.google.com/store/apps/details?id=com.narvil.findthecat"
+                ><img src="images/play.svg" alt="" />Google Play</a
+              ><a href="https://apps.apple.com/tr/app/cats-dream-find-the-cat/id6822286026"
+                ><img src="images/apple.svg" alt="" />App Store</a
+              >
+            </div>
+          </article>
+          <article data-game="whoswho">
+            <img class="cover" src="images/whoswho.webp" alt="" />
+            <h3>Who’s Who</h3>
+            <p>İpuçlarını birleştir, aile ağacındaki boşlukları doldur ve sırları açığa çıkar.</p>
+            <div class="stores">
+              <a href="https://play.google.com/store/apps/details?id=com.narvil.whoswho"
+                ><img src="images/play.svg" alt="" />Google Play</a
+              ><a href="https://apps.apple.com/tr/app/whos-who-family-tree/id6817887286"
+                ><img src="images/apple.svg" alt="" />App Store</a
+              >
+            </div>
+          </article>
+          <article data-game="skat">
+            <img class="cover" src="images/skat.webp" alt="" />
+            <h3>Skat Offline</h3>
+            <p>Klasik Alman kart oyunu Skat’ı kendi hızında öğren, internetsiz oyna.</p>
+            <div class="stores">
+              <a href="https://play.google.com/store/apps/details?id=com.narvil.skat"
+                ><img src="images/play.svg" alt="" />Google Play</a
+              ><a href="https://apps.apple.com/tr/app/skat-offline-spielen/id6768554450"
+                ><img src="images/apple.svg" alt="" />App Store</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <h2>Hakkımızda</h2>
+        <p>
+          Narvil Games, 2025’te Ankara’da kurulan bir mobil oyun stüdyosu. Oyunlarımızı tasarlarken tek
+          bir sorudan yola çıkıyoruz. Bir sonraki hamleyi ilginç kılan ne? Bazen bir aile ağacındaki
+          eksik bağ, bazen de rakibin elinde kalan son kart.
+        </p>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>İletişim</h2>
+        <a href="mailto:info@narvilgames.com">info@narvilgames.com</a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Mobil Oyun Dünyasında <span class="highlight">Yenilikçi</span> Deneyimler</h1>
-                <p class="hero-description">
-                    Narvil Games olarak, oyuncuların hayal gücünü zorlayan ve eğlenceli deneyimler sunan 
-                    mobil oyunlar geliştiriyoruz. Her oyunumuzda kalite ve yaratıcılığı ön planda tutuyoruz.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#games" class="btn btn-primary">Oyunlarımızı Keşfet</a>
-                    <a href="#about" class="btn btn-secondary">Hakkımızda</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <!-- Image gelecek -->
-            </div>
+        <div class="bottom">
+          © Narvil Games <a href="privacy-policy.html">Gizlilik Politikası</a
+          ><a href="#home">Yukarı ↑</a>
         </div>
-    </section>
-
-    <!-- Games Section -->
-    <section id="games" class="games">
-        <div class="container">
-            <h2 class="section-title">Popüler Oyunlarımız</h2>
-            <div class="games-grid">
-                <div class="game-card">
-                    <div class="game-image">
-                        <img src="images/bloomblossom.jpg" alt="BloomBlossom">
-                    </div>
-                    <div class="game-content">
-                        <h3>Bloom & Blossom</h3>
-                        <p>Çiçeklerle dolu huzurlu bir dükkan kur, buketler hazırla!</p>
-                        <div class="game-stats">
-                            <span><i class="fas fa-download"></i> 2M+</span>
-                            <span><i class="fas fa-star"></i> 4.9</span>
-                        </div>
-                        <a href="#" class="btn btn-small">İndir</a>
-                    </div>
-                </div>
-                <div class="game-card">
-                    <div class="game-image">
-                        <img src="images/skat.png" alt="Skat">
-                    </div>
-                    <div class="game-content">
-                        <h3>Skat</h3>
-                        <p>Alman kart oyunu</p>
-                        <div class="game-stats">
-                            <span><i class="fas fa-download"></i> 1M+</span>
-                            <span><i class="fas fa-star"></i> 4.8</span>
-                        </div>
-                        <a href="#" class="btn btn-small">İndir</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2 class="section-title">Hakkımızda</h2>
-                    <p>
-                        2025 yılında kurulan Narvil Games, mobil oyun sektöründe yenilikçi ve kaliteli 
-                        oyunlar geliştirmeyi hedefleyen bir şirkettir. Deneyimli ekibimiz ile 
-                        oyuncuların beklentilerini aşan deneyimler sunuyoruz.
-                    </p>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <h3>2</h3>
-                            <p>Yayınlanan Oyun</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>1M+</h3>
-                            <p>Toplam İndirme</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>5</h3>
-                            <p>Çalışan</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>4.8</h3>
-                            <p>Ortalama Puan</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Careers Section -->
-    <section id="careers" class="careers">
-        <div class="container">
-            <h2 class="section-title">Kariyer Fırsatları</h2>
-            <p class="section-description">
-                Narvil Games ailesine katılmak ister misiniz? Yaratıcı ve dinamik bir ekibin parçası olun!
-            </p>
-            <div class="careers-grid">
-                <div class="career-card">
-                    <i class="fas fa-code"></i>
-                    <h3>Unity Developer</h3>
-                    <p>Mobil oyun geliştirme konusunda deneyimli Unity developer arıyoruz.</p>
-                    <a href="#" class="btn btn-outline">Başvur</a>
-                </div>
-                <div class="career-card">
-                    <i class="fas fa-palette"></i>
-                    <h3>Game Artist</h3>
-                    <p>Yaratıcı ve yetenekli game artist ekibimize katılın.</p>
-                    <a href="#" class="btn btn-outline">Başvur</a>
-                </div>
-                <div class="career-card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Marketing Manager</h3>
-                    <p>Oyun pazarlama stratejileri geliştirecek deneyimli yönetici arıyoruz.</p>
-                    <a href="#" class="btn btn-outline">Başvur</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">İletişim</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h3>E-posta</h3>
-                            <p>info@Narvilgames.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h3>Telefon</h3>
-                            <p>+90 539 335 97 72</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h3>Adres</h3>
-                            <p>Ankara, Türkiye</p>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form">
-                    <input type="text" placeholder="Adınız" required>
-                    <input type="email" placeholder="E-posta" required>
-                    <textarea placeholder="Mesajınız" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-primary">Gönder</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                   <img src="images/logo.jpg" alt="Narvil Games" width="40" height="40">
-                    <p>Mobil oyun dünyasında yenilikçi deneyimler sunuyoruz.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3>Hızlı Linkler</h3>
-                    <ul>
-                        <li><a href="#home">Ana Sayfa</a></li>
-                        <li><a href="#games">Oyunlarımız</a></li>
-                        <li><a href="#about">Hakkımızda</a></li>
-                        <li><a href="#careers">Kariyer</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Destek</h3>
-                    <ul>
-                        <li><a href="#">Yardım Merkezi</a></li>
-                        <li><a href="privacy-policy.html">Gizlilik Politikası</a></li>
-                        <li><a href="#">Kullanım Şartları</a></li>
-                        <li><a href="#">SSS</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Narvil Games. Tüm hakları saklıdır.</p>
-            </div>
-        </div>
+      </div>
     </footer>
-
-    <script src="script.js"></script>
-</body>
-
+    <dialog aria-labelledby="game-title">
+      <button id="close" aria-label="Kapat">×</button>
+      <h2 id="game-title"></h2>
+      <div class="gallery" tabindex="0" aria-label="Oyun görüntüleri"></div>
+      <div class="controls">
+        <button aria-label="Önceki görüntü">←</button><button aria-label="Sonraki görüntü">→</button>
+      </div>
+      <div class="stores"></div>
+    </dialog>
+  </body>
 </html>
-
-
-
-
-
-

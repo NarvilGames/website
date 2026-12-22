@@ -1,106 +1,92 @@
-// Mobile Navigation Toggle
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
+const toggle = document.querySelector("#toggle");
+const menu = document.querySelector("#menu");
+const dialog = document.querySelector("dialog");
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-    hamburger.classList.remove('active');
-    navMenu.classList.remove('active');
-}));
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// Navbar background change on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = 'none';
-    }
-});
-
-// Contact form submission
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(contactForm);
-        const name = contactForm.querySelector('input[type="text"]').value;
-        const email = contactForm.querySelector('input[type="email"]').value;
-        const message = contactForm.querySelector('textarea').value;
-        
-        // Simple validation
-        if (!name || !email || !message) {
-            alert('Lütfen tüm alanları doldurun.');
-            return;
-        }
-        
-        // Here you would typically send the data to your server
-        alert('Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.');
-        contactForm.reset();
-    });
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
 }
 
-// Animate elements on scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe elements for animation
-document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.game-card, .career-card, .stat-item');
-    
-    animateElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
+document.addEventListener("click", (event) => {
+  setMenu(toggle.contains(event.target) && !menu.classList.contains("open"));
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("open")) {
+    setMenu(false);
+    toggle.focus();
+  }
 });
 
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.style.opacity = '1';
-});
+if (dialog) {
+  const sections = [...document.querySelectorAll("main section")];
+  const links = [...menu.querySelectorAll("a")];
+  function markSection() {
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd
+      ? sections.at(-1)
+      : sections
+          .filter(
+            (section) =>
+              section.getBoundingClientRect().top <= document.querySelector("header").offsetHeight + 4,
+          )
+          .pop();
+    for (const link of links) {
+      const active = link.hash === "#" + current?.id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  markSection();
+  window.addEventListener("scroll", markSection, { passive: true });
+  window.addEventListener("resize", markSection);
 
-// Initialize page
-document.addEventListener('DOMContentLoaded', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-    
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
-});
+  const gallery = dialog.querySelector(".gallery");
+  const [previous, next] = dialog.querySelectorAll(".controls button");
+  function updateControls() {
+    previous.disabled = gallery.scrollLeft < 1;
+    next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+  }
+  function slide(direction) {
+    const distance = gallery.children[1].offsetLeft - gallery.children[0].offsetLeft;
+    gallery.scrollBy({ left: direction * distance });
+  }
+  previous.onclick = () => slide(-1);
+  next.onclick = () => slide(1);
+  gallery.addEventListener("scroll", updateControls);
+  gallery.addEventListener("load", updateControls, true);
+  new ResizeObserver(updateControls).observe(gallery);
+  dialog.querySelector("#close").onclick = () => dialog.close();
+  dialog.onclick = (event) => {
+    if (event.target === dialog && !dialog.matches(":hover")) dialog.close();
+  };
+  for (const card of document.querySelectorAll("article")) {
+    const game = card.dataset.game;
+    const title = card.querySelector("h3").textContent;
+    const stores = card.querySelector(".stores");
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const details = document.createElement("button");
+    details.textContent = "İncele →";
+    details.setAttribute("aria-label", title + " oyununu incele");
+    details.setAttribute("aria-haspopup", "dialog");
+    actions.append(details);
+    card.insertBefore(actions, stores);
+    details.onclick = () => {
+      dialog.querySelector("h2").textContent = title;
+      dialog.querySelector(".stores").replaceWith(stores.cloneNode(true));
+      gallery.classList.toggle("wide", game === "skat");
+      gallery.replaceChildren(
+        ...[3, 5, 7, 9, 11].map((id, index) => {
+          const img = new Image();
+          img.src = "images/" + game + id + ".webp";
+          img.alt = title + " ekran görüntüsü " + (index + 1);
+          return img;
+        }),
+      );
+      dialog.showModal();
+      gallery.scrollLeft = 0;
+      updateControls();
+    };
+  }
+}
